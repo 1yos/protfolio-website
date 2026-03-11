@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #0B0F19;
+  --color-studio-panel: #111827;
+  --color-studio-panel-light: #1F2937;
+  --color-studio-primary: #6366F1;
+  --color-studio-highlight: #22D3EE;
+  --color-studio-glow: #A855F7;
+  
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-studio-bg text-slate-300 antialiased selection:bg-studio-primary/30;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-studio-panel/80 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .glow-border {
+    @apply border border-studio-primary/30 shadow-[0_0_15px_rgba(99,102,241,0.1)];
+  }
+
+  .knob-shadow {
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 2px 4px rgba(255,255,255,0.05);
+  }
+}
+
+/* Custom scrollbar for that studio look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-studio-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-studio-panel-light rounded-full border-2 border-studio-bg hover:bg-studio-primary/50 transition-colors;
+}
